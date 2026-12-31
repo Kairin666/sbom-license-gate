@@ -1,0 +1,9 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "components": [
+    { "name": "requests", "version": "2.32.3", "licenses": [{ "license": { "id": "Apache-2.0" } }] },
+    { "name": "flask", "version": "3.1.0", "licenses": [{ "license": { "id": "BSD-3-Clause" } }] },
+    { "name": "pyyaml", "version": "6.0.2", "licenses": [{ "license": { "id": "MIT" } }] }
+  ]
+}
