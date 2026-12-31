@@ -1,0 +1,26 @@
+name: "SBOM License Gate"
+description: "Audit per-path licenses, SPDX expressions, and CycloneDX/SPDX SBOMs in CI."
+branding:
+  icon: "check-square"
+  color: "green"
+inputs:
+  mode:
+    description: "scan-dir or check-sbom"
+    required: false
+    default: "check-sbom"
+  target:
+    description: "Directory or SBOM JSON file"
+    required: true
+  deny:
+    description: "Comma-separated denied SPDX IDs"
+    required: false
+    default: "CC-BY-NC-ND-4.0,GPL-3.0,GPL-3.0-only,AGPL-3.0,AGPL-3.0-only"
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: |
+        PYTHONPATH="${{ github.action_path }}/src" python -m sbom_license_gate.cli "${{ inputs.mode }}" "${{ inputs.target }}" --deny "${{ inputs.deny }}"
